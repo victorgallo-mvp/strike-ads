@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strike — Relatório de Performance | Abr 1–20, 2026</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; }
+  body { background: #fafafa; color: #0a0a0a; }
+  .card { background: #fff; border: 1px solid #eaeaea; border-radius: 12px; transition: all .25s ease; }
+  .card:hover { border-color: #d4d4d4; box-shadow: 0 4px 20px rgba(0,0,0,.04); }
+  .kpi-value { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+  .chip-good { background: #ecfdf5; color: #047857; }
+  .chip-warn { background: #fffbeb; color: #b45309; }
+  .chip-bad { background: #fef2f2; color: #b91c1c; }
+  .chip-neutral { background: #f3f4f6; color: #374151; }
+  .bar-bg { background: #f3f4f6; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 6px; border-radius: 6px; transition: width .8s ease; }
+  table { border-collapse: collapse; width: 100%; }
+  th { text-align: left; font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .05em; padding: 12px 8px; border-bottom: 1px solid #eaeaea; }
+  td { padding: 14px 8px; border-bottom: 1px solid #f3f4f6; font-size: 13px; font-variant-numeric: tabular-nums; }
+  tr:hover td { background: #fafafa; }
+  .section-label { font-size: 11px; font-weight: 600; color: #737373; text-transform: uppercase; letter-spacing: .08em; }
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, #e5e7eb, transparent); }
+  .accent { background: linear-gradient(135deg, #0a0a0a 0%, #404040 100%); color: #fff; }
+  .rank-badge { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+  .rank-1 { background: #fef3c7; color: #92400e; }
+  .rank-2 { background: #e0e7ff; color: #3730a3; }
+  .rank-3 { background: #fce7f3; color: #9f1239; }
+  .rank-x { background: #f3f4f6; color: #6b7280; }
+  .insight-card { border-left: 3px solid; padding: 16px 20px; background: #fff; border-radius: 0 8px 8px 0; }
+  .insight-good { border-color: #10b981; }
+  .insight-warn { border-color: #f59e0b; }
+  .insight-bad { border-color: #ef4444; }
+  .insight-info { border-color: #3b82f6; }
+</style>
+</head>
+<body class="p-8 md:p-12">
+<div class="max-w-7xl mx-auto space-y-10">
+
+  <!-- HEADER -->
+  <header class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-8 border-b border-neutral-200">
+    <div>
+      <div class="section-label mb-2">Relatório de Performance — Meta Ads</div>
+      <h1 class="text-4xl md:text-5xl font-semibold tracking-tight">Strike</h1>
+      <p class="text-neutral-500 mt-2 text-sm">Período: 01 de abril — 20 de abril de 2026 <span class="mx-2">·</span> 20 dias <span class="mx-2">·</span> Moeda: BRL</p>
+    </div>
+    <div class="flex gap-2 flex-wrap">
+      <span class="chip chip-neutral">3 Campanhas</span>
+      <span class="chip chip-neutral">18 Criativos</span>
+      <span class="chip chip-neutral">BRL R$ 456,53 investido</span>
+    </div>
+  </header>
+
+  <!-- SUMÁRIO EXECUTIVO -->
+  <section>
+    <div class="section-label mb-4">Sumário Executivo</div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="card p-5">
+        <div class="text-xs text-neutral-500 mb-2">Investimento Total</div>
+        <div class="kpi-value text-3xl font-semibold">R$ 456,53</div>
+        <div class="text-xs text-neutral-400 mt-1">R$ 22,83/dia</div>
+      </div>
+      <div class="card p-5">
+        <div class="text-xs text-neutral-500 mb-2">Alcance</div>
+        <div class="kpi-value text-3xl font-semibold">24.070</div>
+        <div class="text-xs text-neutral-400 mt-1">pessoas únicas</div>
+      </div>
+      <div class="card p-5">
+        <div class="text-xs text-neutral-500 mb-2">Impressões</div>
+        <div class="kpi-value text-3xl font-semibold">27.759</div>
+        <div class="text-xs text-neutral-400 mt-1">Freq. 1,15x</div>
+      </div>
+      <div class="card p-5">
+        <div class="text-xs text-neutral-500 mb-2">Visitas à Landing Page</div>
+        <div class="kpi-value text-3xl font-semibold">937</div>
+        <div class="text-xs text-neutral-400 mt-1">R$ 0,49 por visita</div>
+      </div>
+      <div class="card p-5">
+        <div class="text-xs text-neutral-500 mb-2">CPC Médio</div>
+        <div class="kpi-value text-3xl font-semibold">R$ 0,35</div>
+        <div class="text-xs text-neutral-400 mt-1">custo por clique</div>
+      </div>
+      <div class="card p-5">
+        <div class="text-xs text-neutral-500 mb-2">CPM Médio</div>
+        <div class="kpi-value text-3xl font-semibold">R$ 16,45</div>
+        <div class="text-xs text-neutral-400 mt-1">por mil impressões</div>
+      </div>
+      <div class="card p-5">
+        <div class="text-xs text-neutral-500 mb-2">Checkouts Iniciados</div>
+        <div class="kpi-value text-3xl font-semibold">6</div>
+        <div class="text-xs text-neutral-400 mt-1">R$ 76,09 por checkout</div>
+      </div>
+      <div class="card p-5">
+        <div class="text-xs text-neutral-500 mb-2">Adições ao Carrinho</div>
+        <div class="kpi-value text-3xl font-semibold">31</div>
+        <div class="text-xs text-neutral-400 mt-1">R$ 14,73 por ATC</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARATIVO DE CAMPANHAS -->
+  <section>
+    <div class="flex items-end justify-between mb-4">
+      <div>
+        <div class="section-label mb-1">Campanhas</div>
+        <h2 class="text-2xl font-semibold tracking-tight">Como cada campanha performou</h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <!-- Sales Stk - Pixel -->
+      <div class="card p-6">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="text-sm font-semibold">Sales Stk — Pixel</div>
+            <div class="text-xs text-neutral-500 mt-1">Objetivo: Vendas / Adições ao carrinho</div>
+          </div>
+          <span class="chip chip-neutral">Fundo de funil</span>
+        </div>
+        <div class="space-y-3">
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Investimento</span><span class="font-semibold">R$ 360,98</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">% do budget</span><span class="font-semibold">79,1%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:79.1%; background:#0a0a0a;"></div></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Alcance</span><span>4.953</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Adições ao carrinho</span><span class="font-semibold text-green-700">31</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Custo por ATC</span><span class="font-semibold text-green-700">R$ 11,64</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Checkouts iniciados</span><span class="font-semibold">6</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Custo por checkout</span><span class="font-semibold">R$ 60,16</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Visitas (secundário)</span><span>514</span></div>
+        </div>
+      </div>
+
+      <!-- Sales Stk -->
+      <div class="card p-6">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="text-sm font-semibold">Sales Stk</div>
+            <div class="text-xs text-neutral-500 mt-1">Objetivo: Cliques no link</div>
+          </div>
+          <span class="chip chip-neutral">Topo de funil</span>
+        </div>
+        <div class="space-y-3">
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Investimento</span><span class="font-semibold">R$ 85,04</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">% do budget</span><span class="font-semibold">18,6%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:18.6%; background:#0a0a0a;"></div></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Alcance</span><span>8.351</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Visitas na LP</span><span class="font-semibold text-green-700">423</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Custo por visita</span><span class="font-semibold text-green-700">R$ 0,20</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">CPC</span><span class="font-semibold text-green-700">R$ 0,16</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">CPM</span><span>R$ 8,94</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Adições ao carrinho</span><span class="text-neutral-400">não otimizado</span></div>
+        </div>
+      </div>
+
+      <!-- Branding Stk -->
+      <div class="card p-6">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="text-sm font-semibold">Branding Stk</div>
+            <div class="text-xs text-neutral-500 mt-1">Campanha de marca / alcance</div>
+          </div>
+          <span class="chip chip-neutral">Branding</span>
+        </div>
+        <div class="space-y-3">
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Investimento</span><span class="font-semibold">R$ 10,51</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">% do budget</span><span class="font-semibold">2,3%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:2.3%; background:#6366f1;"></div></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Alcance</span><span>10.370</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Impressões</span><span>10.688</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Visitas</span><span class="text-neutral-400">—</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">CPC</span><span class="text-neutral-400">—</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">CPM</span><span class="font-semibold text-green-700">R$ 0,98</span></div>
+          <div class="flex justify-between text-sm"><span class="text-neutral-500">Eficiência</span><span class="font-semibold">43% do alcance</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHART: distribuição -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+      <div class="card p-6">
+        <div class="text-sm font-semibold mb-4">Distribuição de investimento vs alcance</div>
+        <canvas id="chartCampaigns" height="160"></canvas>
+      </div>
+      <div class="card p-6">
+        <div class="text-sm font-semibold mb-4">Custo do KPI por campanha</div>
+        <canvas id="chartEfficiency" height="160"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANKING DE CRIATIVOS -->
+  <section>
+    <div class="section-label mb-1">Ranking de Criativos</div>
+    <h2 class="text-2xl font-semibold tracking-tight mb-1">Performance por criativo</h2>
+    <p class="text-sm text-neutral-500 mb-6">Avaliados pelo KPI correto de cada campanha: ATC/checkout para conversão, custo por visita para tráfego</p>
+
+    <!-- TABELA 1: Sales Stk - Pixel (objetivo: vendas/ATC) -->
+    <div class="mb-6">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="text-sm font-semibold">Sales Stk — Pixel</div>
+        <span class="chip chip-neutral">Objetivo: Adições ao carrinho</span>
+      </div>
+      <div class="card overflow-hidden">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px;">#</th>
+              <th>Criativo</th>
+              <th style="text-align:right;">Gasto</th>
+              <th style="text-align:right;">Impressões</th>
+              <th style="text-align:right;">Visitas</th>
+              <th style="text-align:right;">ATC</th>
+              <th style="text-align:right;">Custo/ATC</th>
+              <th style="text-align:right;">CPM</th>
+              <th style="text-align:center;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="tablePixel"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TABELA 2: Sales Stk (objetivo: cliques) -->
+    <div class="mb-6">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="text-sm font-semibold">Sales Stk</div>
+        <span class="chip chip-neutral">Objetivo: Cliques no link</span>
+      </div>
+      <div class="card overflow-hidden">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px;">#</th>
+              <th>Criativo</th>
+              <th style="text-align:right;">Gasto</th>
+              <th style="text-align:right;">Impressões</th>
+              <th style="text-align:right;">Visitas</th>
+              <th style="text-align:right;">CPC</th>
+              <th style="text-align:right;">Custo/visita</th>
+              <th style="text-align:right;">CPM</th>
+              <th style="text-align:center;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="tableSales"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TABELA 3: Branding -->
+    <div>
+      <div class="flex items-center gap-3 mb-3">
+        <div class="text-sm font-semibold">Branding Stk</div>
+        <span class="chip chip-neutral">Objetivo: Alcance / Reconhecimento</span>
+      </div>
+      <div class="card overflow-hidden">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px;">#</th>
+              <th>Criativo</th>
+              <th style="text-align:right;">Gasto</th>
+              <th style="text-align:right;">Alcance</th>
+              <th style="text-align:right;">Impressões</th>
+              <th style="text-align:right;">CPM</th>
+              <th style="text-align:center;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="tableBrand"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANÁLISE PESSOAL: O QUE ESTÁ BOM / O QUE MELHORAR -->
+  <section>
+    <div class="section-label mb-1">Análise Crítica</div>
+    <h2 class="text-2xl font-semibold tracking-tight mb-6">O que está bom e o que precisa melhorar</h2>
+
+    <div class="bg-blue-50 border border-blue-100 rounded-xl p-5 mb-6">
+      <div class="text-sm font-semibold text-blue-900 mb-2">Contexto importante para a leitura</div>
+      <p class="text-sm text-blue-800 leading-relaxed">As campanhas têm objetivos diferentes e <strong>não devem ser comparadas pelas mesmas métricas</strong>. A Sales Stk — Pixel é otimizada para vendas e adições ao carrinho (fundo de funil), então entrega CPMs maiores por buscar públicos mais qualificados. A Sales Stk é otimizada para cliques (topo de funil), portanto entrega CPC baixo mas sem compromisso com conversão. Cada uma deve ser avaliada no seu próprio critério.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- BOM -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-2 h-2 rounded-full bg-green-500"></div>
+          <div class="text-sm font-semibold">O que está funcionando</div>
+        </div>
+        <div class="space-y-3">
+          <div class="insight-card insight-good">
+            <div class="text-sm font-semibold mb-1">Sales Stk — Pixel entregando conversão real</div>
+            <p class="text-sm text-neutral-600 leading-relaxed">31 adições ao carrinho e 6 checkouts iniciados a R$ 11,64 e R$ 60,16 respectivamente. Para uma campanha de vendas no Meta, esses custos são competitivos e mostram que o pixel está aprendendo corretamente.</p>
+          </div>
+          <div class="insight-card insight-good">
+            <div class="text-sm font-semibold mb-1">Sales Stk cumpre seu papel de clique barato</div>
+            <p class="text-sm text-neutral-600 leading-relaxed">CPC de R$ 0,16 e 423 visitas com R$ 85 de investimento. Como objetivo é tráfego, ela está performando exatamente como deveria — enchendo o topo do funil de forma eficiente.</p>
+          </div>
+          <div class="insight-card insight-good">
+            <div class="text-sm font-semibold mb-1">Branding com CPM muito baixo</div>
+            <p class="text-sm text-neutral-600 leading-relaxed">R$ 0,98 de CPM e 10.370 pessoas alcançadas por apenas R$ 10,51. Topo de funil escalando bem e pode absorver mais budget sem perder eficiência.</p>
+          </div>
+          <div class="insight-card insight-good">
+            <div class="text-sm font-semibold mb-1">Estratégia de funil bem estruturada</div>
+            <p class="text-sm text-neutral-600 leading-relaxed">Ter três campanhas cada uma com um objetivo distinto (marca, tráfego, conversão) é exatamente a configuração correta pra um funil de e-commerce. A arquitetura está certa.</p>
+          </div>
+          <div class="insight-card insight-good">
+            <div class="text-sm font-semibold mb-1">Frequência saudável (1,15x)</div>
+            <p class="text-sm text-neutral-600 leading-relaxed">Baixa repetição de impressões por pessoa indica que ainda há bastante público novo para conquistar — não está saturando a audiência.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MELHORAR -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-2 h-2 rounded-full bg-amber-500"></div>
+          <div class="text-sm font-semibold">O que precisa melhorar</div>
+        </div>
+        <div class="space-y-3">
+          <div class="insight-card insight-warn">
+            <div class="text-sm font-semibold mb-1">Volume baixo para o pixel aprender bem</div>
+            <p class="text-sm text-neutral-600 leading-relaxed">O Meta recomenda pelo menos 50 eventos de conversão por semana por ad set para sair do modo de aprendizagem. Com 6 checkouts em 20 dias, a Sales Stk — Pixel ainda está subotimizada. Isso não é falha da campanha — é questão de escala de budget.</p>
+          </div>
+          <div class="insight-card insight-warn">
+            <div class="text-sm font-semibold mb-1">"Strike Flex 2" gastou muito com pouco retorno</div>
+            <p class="text-sm text-neutral-600 leading-relaxed">R$ 132,82 (29% do budget total) gerou 5 ATCs — custo de R$ 26,56 por adição ao carrinho, mais que o dobro da média do ad set (R$ 11,33). Vale pausar ou reduzir investimento pra realocar pros criativos que convertem mais barato.</p>
+          </div>
+          <div class="insight-card insight-warn">
+            <div class="text-sm font-semibold mb-1">Fragmentação excessiva de criativos</div>
+            <p class="text-sm text-neutral-600 leading-relaxed">8 criativos com menos de R$ 3 de gasto cada. Sem volume mínimo, o algoritmo não tem como decidir quem performa melhor. Ideal é ter 3–4 criativos ativos por ad set.</p>
+          </div>
+          <div class="insight-card insight-warn">
+            <div class="text-sm font-semibold mb-1">Conversão visita→checkout ainda tímida</div>
+            <p class="text-sm text-neutral-600 leading-relaxed">Na Sales Stk — Pixel, 514 visitas geraram 31 ATCs (6%) e 6 checkouts (1,17%). A taxa de ATC está boa, mas a queda pro checkout é grande. Pode ser frete, forma de pagamento ou fricção no fluxo.</p>
+          </div>
+          <div class="insight-card insight-warn">
+            <div class="text-sm font-semibold mb-1">Nomenclatura confusa</div>
+            <p class="text-sm text-neutral-600 leading-relaxed">Criativos com nomes "Test - Test - StrikeFlex" e duplicações entre Ad Sets dificultam leitura e otimização. Padronize antes da próxima rodada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMENDAÇÕES -->
+  <section>
+    <div class="accent rounded-2xl p-8 md:p-10">
+      <div class="section-label text-neutral-400 mb-2">Recomendações práticas</div>
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-8 text-white">Próximos passos para o cliente</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white/5 backdrop-blur rounded-xl p-5 border border-white/10">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center text-xs font-bold flex-shrink-0">1</div>
+            <div>
+              <div class="text-sm font-semibold text-white mb-1">Pausar ou reduzir "Strike Flex 2"</div>
+              <p class="text-sm text-neutral-300 leading-relaxed">Custo por ATC de R$ 26,56 (mais que o dobro da média do ad set). Realoque o budget pros criativos "Strike Flex 3" e "Strike Flex 1" que convertem mais barato.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/5 backdrop-blur rounded-xl p-5 border border-white/10">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center text-xs font-bold flex-shrink-0">2</div>
+            <div>
+              <div class="text-sm font-semibold text-white mb-1">Aumentar budget na Sales Stk — Pixel</div>
+              <p class="text-sm text-neutral-300 leading-relaxed">A campanha precisa de ~50 conversões semanais para sair do learning phase. Com budget maior o custo por ATC e checkout tende a cair — subotimização atual é consequência do volume.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/5 backdrop-blur rounded-xl p-5 border border-white/10">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center text-xs font-bold flex-shrink-0">3</div>
+            <div>
+              <div class="text-sm font-semibold text-white mb-1">Consolidar criativos de teste</div>
+              <p class="text-sm text-neutral-300 leading-relaxed">Elimine os 5 criativos "Test - Test - StrikeFlex X" que gastaram menos de R$ 7. Mantenha no máximo 3–4 criativos ativos por ad set para dar sinal de aprendizagem ao algoritmo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/5 backdrop-blur rounded-xl p-5 border border-white/10">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center text-xs font-bold flex-shrink-0">4</div>
+            <div>
+              <div class="text-sm font-semibold text-white mb-1">Investigar a queda ATC → Checkout</div>
+              <p class="text-sm text-neutral-300 leading-relaxed">31 ATCs viraram apenas 6 checkouts (19%). Avalie frete, formas de pagamento, cadastro obrigatório e mensagens de urgência no carrinho. É onde está o maior ganho possível.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/5 backdrop-blur rounded-xl p-5 border border-white/10">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center text-xs font-bold flex-shrink-0">5</div>
+            <div>
+              <div class="text-sm font-semibold text-white mb-1">Usar a Sales Stk para aquecer audiência</div>
+              <p class="text-sm text-neutral-300 leading-relaxed">Ela gera tráfego barato (423 visitas por R$ 85). Crie um público personalizado de "visitantes 30d" e use na Sales Stk — Pixel pra melhorar ainda mais a qualificação do público de vendas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white/5 backdrop-blur rounded-xl p-5 border border-white/10">
+          <div class="flex items-start gap-3">
+            <div class="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center text-xs font-bold flex-shrink-0">6</div>
+            <div>
+              <div class="text-sm font-semibold text-white mb-1">Padronizar nomenclatura</div>
+              <p class="text-sm text-neutral-300 leading-relaxed">Adote convenção tipo [Produto]_[Formato]_[Angulo]_[V1]. Facilita análise e evita cruzamento de dados entre criativos semelhantes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK PESSOAL -->
+  <section>
+    <div class="section-label mb-1">Feedback pessoal</div>
+    <h2 class="text-2xl font-semibold tracking-tight mb-6">Minha leitura sobre a conta</h2>
+
+    <div class="card p-8 space-y-5">
+      <p class="text-base leading-relaxed text-neutral-800">
+        A arquitetura da conta está certa. <strong>Três campanhas, três objetivos distintos</strong> — Branding cuidando do topo do funil, Sales Stk puxando tráfego qualificado, Sales Stk — Pixel fechando o ciclo com conversão. Esse é o formato clássico de funil de e-commerce e a base pra qualquer estratégia escalável. O cliente chegou com uma configuração madura.
+      </p>
+      <p class="text-base leading-relaxed text-neutral-800">
+        O que eu tinha lido inicialmente como "desperdício" na Sales Stk — Pixel é, na verdade, <strong>o custo natural de uma campanha de fundo de funil</strong>. CPM alto e CPC maior são esperados quando o Meta busca pessoas com maior intenção de compra em vez de qualquer clicador. O que importa nessa campanha é custo por ATC (R$ 11,64) e custo por checkout (R$ 60,16) — e esses números estão ok pra e-commerce.
+      </p>
+      <p class="text-base leading-relaxed text-neutral-800">
+        A <strong>oportunidade real está em 3 frentes</strong>. Primeiro, cortar o criativo "Strike Flex 2" que tem custo por ATC muito acima da média do próprio ad set. Segundo, aumentar o budget da campanha de Pixel — o motivo do desempenho não estar melhor é falta de volume pra alimentar o algoritmo, não falha estrutural. Terceiro, entender por que 31 pessoas colocaram produtos no carrinho mas só 6 iniciaram checkout: essa queda de 81% é o maior gargalo da operação hoje.
+      </p>
+      <p class="text-base leading-relaxed text-neutral-800">
+        A Sales Stk (cliques) está <strong>cumprindo seu papel silenciosamente</strong>. CPC de R$ 0,16 é ótimo pra gerar volume de tráfego e alimentar públicos personalizados. O criativo "StrikeFlex" dessa campanha é o que mais entrega — e pode ser transformado em público de remarketing pra abastecer a campanha de conversão.
+      </p>
+      <p class="text-base leading-relaxed text-neutral-800">
+        Em resumo: <strong>a estrutura está boa, o motor está girando</strong>. Os próximos 30 dias deveriam focar em dar escala ao que já funciona (mais budget na Pixel, menos criativos paralelos) e investigar o fluxo de checkout do site. Com isso, o custo por venda tende a cair sensivelmente sem precisar mudar nada na mídia em si.
+      </p>
+    </div>
+  </section>
+
+  <footer class="pt-8 border-t border-neutral-200">
+    <p class="text-xs text-neutral-400">Relatório gerado a partir de dados brutos Strike — Meta Ads Manager · Período 01/04/2026 a 20/04/2026</p>
+  </footer>
+</div>
+
+<script>
+// SALES STK - PIXEL (objetivo: ATC/vendas)
+const pixelCreatives = [
+  {name:'Strike Flex 3',spent:121.46,impr:4676,visits:184,atc:18,costAtc:6.75,cpm:25.98,status:'good'},
+  {name:'Strike Flex 1',spent:20.91,impr:466,visits:67,atc:3,costAtc:6.97,cpm:44.87,status:'good'},
+  {name:'Strike Flex 5',spent:21.69,impr:379,visits:28,atc:2,costAtc:10.85,cpm:57.23,status:'good'},
+  {name:'Memorvix 1',spent:12.56,impr:279,visits:27,atc:2,costAtc:6.28,cpm:45.02,status:'good'},
+  {name:'Memorvix',spent:19.75,impr:261,visits:37,atc:null,costAtc:null,cpm:75.67,status:'low'},
+  {name:'Strike Flex 4',spent:20.49,impr:525,visits:21,atc:1,costAtc:20.49,cpm:39.03,status:'warn'},
+  {name:'Strike Flex 2',spent:132.82,impr:859,visits:135,atc:5,costAtc:26.56,cpm:154.62,status:'bad'},
+  {name:'Strike Flex 6',spent:11.30,impr:117,visits:15,atc:null,costAtc:null,cpm:96.58,status:'low'},
+];
+pixelCreatives.sort((a,b)=>{
+  if(a.costAtc===null) return 1;
+  if(b.costAtc===null) return -1;
+  return a.costAtc - b.costAtc;
+});
+
+// SALES STK (objetivo: cliques/visitas)
+const salesCreatives = [
+  {name:'StrikeFlex',spent:48.16,impr:6895,visits:234,cpc:0.162,cpv:0.21,cpm:6.98,status:'good'},
+  {name:'Test - StrikeFlex',spent:16.37,impr:1332,visits:92,cpc:0.159,cpv:0.18,cpm:12.29,status:'good'},
+  {name:'StrikeFlex - Test (Memorvix)',spent:5.02,impr:389,visits:31,cpc:0.132,cpv:0.16,cpm:12.90,status:'good'},
+  {name:'StrikeFlex (Memorvix)',spent:3.13,impr:240,visits:21,cpc:0.130,cpv:0.15,cpm:13.04,status:'good'},
+  {name:'Test - Test - StrikeFlex 3',spent:6.67,impr:336,visits:24,cpc:0.215,cpv:0.28,cpm:19.85,status:'low'},
+  {name:'Test - Test - StrikeFlex 4',spent:2.16,impr:88,visits:7,cpc:0.240,cpv:0.31,cpm:24.55,status:'low'},
+  {name:'Test - Test - StrikeFlex 5',spent:0.92,impr:91,visits:6,cpc:0.102,cpv:0.15,cpm:10.11,status:'low'},
+  {name:'Test - Test - StrikeFlex 1',spent:0.84,impr:52,visits:4,cpc:0.140,cpv:0.21,cpm:16.15,status:'low'},
+  {name:'Test - Test - StrikeFlex 2',spent:1.77,impr:86,visits:4,cpc:0.295,cpv:0.44,cpm:20.58,status:'low'},
+];
+salesCreatives.sort((a,b)=> a.cpv - b.cpv);
+
+// BRANDING
+const brandCreatives = [
+  {name:'Gluteforce',spent:10.51,reach:10370,impr:10688,cpm:0.98,status:'good'},
+];
+
+const statusLabel = {
+  good: '<span class="chip chip-good">Top</span>',
+  warn: '<span class="chip chip-warn">Revisar</span>',
+  bad: '<span class="chip chip-bad">Pausar</span>',
+  low: '<span class="chip chip-neutral">Budget baixo</span>',
+};
+
+function rankClass(i){ return i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':'rank-x'; }
+
+// Render Pixel
+const tbPixel = document.getElementById('tablePixel');
+pixelCreatives.forEach((c,i)=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><span class="rank-badge ${rankClass(i)}">${i+1}</span></td>
+    <td><div class="font-semibold">${c.name}</div></td>
+    <td style="text-align:right;">R$ ${c.spent.toFixed(2)}</td>
+    <td style="text-align:right;">${c.impr.toLocaleString('pt-BR')}</td>
+    <td style="text-align:right;">${c.visits}</td>
+    <td style="text-align:right;">${c.atc===null?'—':c.atc}</td>
+    <td style="text-align:right; font-weight:600;">${c.costAtc===null?'—':'R$ '+c.costAtc.toFixed(2)}</td>
+    <td style="text-align:right;">R$ ${c.cpm.toFixed(2)}</td>
+    <td style="text-align:center;">${statusLabel[c.status]}</td>
+  `;
+  tbPixel.appendChild(tr);
+});
+
+// Render Sales
+const tbSales = document.getElementById('tableSales');
+salesCreatives.forEach((c,i)=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><span class="rank-badge ${rankClass(i)}">${i+1}</span></td>
+    <td><div class="font-semibold">${c.name}</div></td>
+    <td style="text-align:right;">R$ ${c.spent.toFixed(2)}</td>
+    <td style="text-align:right;">${c.impr.toLocaleString('pt-BR')}</td>
+    <td style="text-align:right;">${c.visits}</td>
+    <td style="text-align:right;">R$ ${c.cpc.toFixed(2)}</td>
+    <td style="text-align:right; font-weight:600;">R$ ${c.cpv.toFixed(2)}</td>
+    <td style="text-align:right;">R$ ${c.cpm.toFixed(2)}</td>
+    <td style="text-align:center;">${statusLabel[c.status]}</td>
+  `;
+  tbSales.appendChild(tr);
+});
+
+// Render Brand
+const tbBrand = document.getElementById('tableBrand');
+brandCreatives.forEach((c,i)=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><span class="rank-badge ${rankClass(i)}">${i+1}</span></td>
+    <td><div class="font-semibold">${c.name}</div></td>
+    <td style="text-align:right;">R$ ${c.spent.toFixed(2)}</td>
+    <td style="text-align:right;">${c.reach.toLocaleString('pt-BR')}</td>
+    <td style="text-align:right;">${c.impr.toLocaleString('pt-BR')}</td>
+    <td style="text-align:right; font-weight:600;">R$ ${c.cpm.toFixed(2)}</td>
+    <td style="text-align:center;">${statusLabel[c.status]}</td>
+  `;
+  tbBrand.appendChild(tr);
+});
+
+// CHARTS
+const chartColors = {
+  pixel: '#ef4444',
+  sales: '#10b981',
+  branding: '#6366f1'
+};
+
+new Chart(document.getElementById('chartCampaigns'), {
+  type: 'bar',
+  data: {
+    labels: ['Sales Stk - Pixel', 'Sales Stk', 'Branding Stk'],
+    datasets: [
+      {
+        label: 'Investimento (R$)',
+        data: [360.98, 85.04, 10.51],
+        backgroundColor: '#0a0a0a',
+        borderRadius: 6,
+        yAxisID: 'y'
+      },
+      {
+        label: 'Alcance',
+        data: [4953, 8351, 10370],
+        backgroundColor: '#d4d4d4',
+        borderRadius: 6,
+        yAxisID: 'y1'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position:'bottom', labels:{boxWidth:10, font:{size:11}} } },
+    scales: {
+      y: { type:'linear', position:'left', title:{display:true, text:'Investimento (R$)', font:{size:10}}, grid:{color:'#f3f4f6'} },
+      y1: { type:'linear', position:'right', title:{display:true, text:'Alcance', font:{size:10}}, grid:{display:false} }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartEfficiency'), {
+  type: 'bar',
+  data: {
+    labels: ['Sales Stk - Pixel', 'Sales Stk', 'Branding Stk'],
+    datasets: [
+      {
+        label: 'Custo do KPI principal (R$)',
+        data: [60.16, 0.20, 0.00098],
+        backgroundColor: ['#0a0a0a','#0a0a0a','#0a0a0a'],
+        borderRadius: 6
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: function(ctx){
+            const labels = ['Custo por checkout: R$ 60,16','Custo por visita: R$ 0,20','Custo por impressão: R$ 0,98 (CPM)'];
+            return labels[ctx.dataIndex];
+          }
+        }
+      },
+      title: { display: true, text: 'Cada campanha avaliada pelo próprio objetivo', font:{size:11, weight:'normal'}, color:'#6b7280' }
+    },
+    scales: {
+      y: { grid:{color:'#f3f4f6'}, ticks:{ callback: function(v){ return 'R$ '+v.toFixed(2);} } },
+      x: { ticks:{ font:{size:10}} }
+    }
+  }
+});
+</script>
+</body>
+</html>
